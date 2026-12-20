@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>树洞 · 把心事放进洞里</title>
+  <meta name="description" content="一个安静的匿名树洞，写下此刻的心情。" />
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>" />
+  <link rel="stylesheet" href="static/style.css" />
+</head>
+
+<body>
+  <!-- 动态背景：极光、星空、萤火虫、流星与树影，纯装饰不参与交互 -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="aurora aurora--mint"></div>
+    <div class="aurora aurora--amber"></div>
+    <div class="aurora aurora--teal"></div>
+    <div class="stars" id="starField"></div>
+    <div class="meteors" id="meteorField"></div>
+    <div class="fireflies" id="fireflyField"></div>
+    <div class="mist"></div>
+    <svg class="tree-silhouette" viewBox="0 0 400 260" fill="none" preserveAspectRatio="xMidYMax meet">
+      <path d="M196 258V150c0-8-4-14-12-18M204 258V150c0-9 5-15 12-19M200 258V96"
+        stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+      <path d="M200 96c-14-2-30-8-40-18M200 96c13-3 28-10 38-20M200 96c-2-16 2-32 10-44M200 96c-6-14-16-24-28-30"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      <path d="M200 258c-8-26-4-52 2-70M200 258c9-24 10-46 6-64" stroke="currentColor" stroke-width="1.6"
+        stroke-linecap="round" />
+    </svg>
+    <div class="grain"></div>
+    <div class="vignette"></div>
+    <div class="spotlight" id="spotlight"></div>
+  </div>
+
+  <header class="masthead" id="masthead">
+    <div class="wrap masthead__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">🌳</span>
+        <div class="brand__text">
+          <h1>树洞</h1>
+          <p>把心事折成纸船，放进来就能漂走</p>
+        </div>
+      </div>
+      <span class="badge" id="idBadge">匿名留言板</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 发布区 -->
+    <section class="composer" id="composer">
+      <div class="composer__head">
+        <h2>写下此刻的心情</h2>
+        <span class="hint">不记名 · 不留痕</span>
+      </div>
+
+      <label class="field">
+        <span class="field__label">昵称</span>
+        <input id="nickInput" class="field__input" type="text" maxlength="12"
+          placeholder="给自己取个代号，比如：晚风" autocomplete="off" spellcheck="false" />
+      </label>
+
+      <label class="field field--area">
+        <span class="field__label">想说的话</span>
+        <textarea id="msgInput" class="field__textarea" maxlength="200"
+          placeholder="在这里写下你想说的话……没人知道你是谁"></textarea>
+      </label>
+
+      <div class="composer__foot">
+        <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+        <div class="composer__actions">
+          <span class="counter" id="charCount">0 / 200</span>
+          <button class="btn btn--primary" id="sendBtn" type="button">
+            <span>投进树洞</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 留言流 -->
+    <section class="stream">
+      <div class="stream__head">
+        <h2>洞里的回声</h2>
+        <div class="stream__tools">
+          <span class="count" id="msgCount">—</span>
+          <button class="btn btn--ghost" id="refreshBtn" type="button">刷新</button>
+        </div>
+      </div>
+
+      <ul class="message-list" id="msgList"></ul>
+      <p class="empty" id="emptyState" hidden>洞里还很安静，写下第一句话吧。</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>© 2026 <span id="ownerName">信管系</span> · 《Web 开发技术》课程实践</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="static/script.js"></script>
+</body>
+
+</html>
