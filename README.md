@@ -145,3 +145,35 @@ ngrok 依赖本机进程，关机就断。要真正长期可访问，把项目�
   用环境变量 SEED_DEMO=0 可关闭。
 - **真实 IP 仍然可用**：Render 会带 X-Forwarded-For，_client_ip() 取第一个地址，
   省份解析照常工作。
+## 九、PythonAnywhere 长期部署（免费、无需绑卡、不休眠）
+
+线上地址：<https://liyuhe.pythonanywhere.com/249210317/>
+
+1. 注册 <https://www.pythonanywhere.com> 的 Beginner（免费）账号，不需要信用卡。
+2. **Consoles → Bash**：
+
+   `ash
+   git clone https://github.com/liyuhe315/notes.git treehole
+   cd treehole
+   pip3 install --user Flask
+   `
+
+3. **Web → Add a new web app → Manual configuration → Python 3.13**：
+
+   - Source code：/home/<用户名>/treehole
+   - Working directory：/home/<用户名>/treehole
+   - Virtualenv：留空（依赖已装在用户目录）
+
+4. 编辑 **WSGI configuration file**（/var/www/<用户名>_pythonanywhere_com_wsgi.py），
+   清空后只保留：
+
+   `python
+   import sys
+   sys.path.insert(0, "/home/<用户名>/treehole")
+   from wsgi import application
+   `
+
+5. 回到 Web 页面点 **Reload**，访问 https://<用户名>.pythonanywhere.com/249210317/。
+
+说明：免费账号需要每 3 个月在 Web 页面点一次 “Run until 1 month from today” 续期；
+SQLite 数据库就在项目目录里，可以持久保存（不像 Render 会重置）。
