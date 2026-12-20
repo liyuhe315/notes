@@ -35,7 +35,7 @@ import seeds
 from services import geo
 
 PROJECT_DIR = Path(__file__).resolve().parent
-DEFAULT_DATABASE = PROJECT_DIR / "treehole.db"
+DEFAULT_DATABASE = Path(os.environ.get("TREEHOLE_DB") or (PROJECT_DIR / "treehole.db"))
 PUBLIC_DIR = PROJECT_DIR / "public"
 
 CREATE_TABLE_SQL = """
